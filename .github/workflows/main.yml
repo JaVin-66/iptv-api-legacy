@@ -53,7 +53,7 @@ jobs:
         run: pipenv --python 3.13 && pipenv install --deploy
       - name: Install selenium
         if: env.OPEN_DRIVER == 'True'
-        run: pipenv install selenium
+        run: pipenv run pip install selenium
       - name: Update
         run: pipenv run dev
       - name: Commit and push if changed
